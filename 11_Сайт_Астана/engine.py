@@ -98,8 +98,11 @@ class Engine:
             }
         history = [{"time": t.isoformat(), "pm25": None if pd.isna(v) else round(float(v), 1)}
                    for t, v in zip(frame["time"], frame["pm25"])]
+        # Те же 24 строки, но уже с подставленной погодой - сайт показывает их в таблице данных
+        filled = frame[FIELDS].assign(time=frame["time"].dt.strftime("%Y-%m-%dT%H:%M")).round(2)
         return {"last": {"time": last_time.isoformat(), "pm25": round(last_pm, 1)}, "history": history,
-                "models": result_models, "primary": self.manifest["primary"], "warnings": notes}
+                "models": result_models, "primary": self.manifest["primary"], "warnings": notes,
+                "rows": json.loads(filled.to_json(orient="records"))}
 
     def range_notes(self, frame: pd.DataFrame) -> list[str]:
         notes = []

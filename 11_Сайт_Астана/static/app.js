@@ -285,6 +285,7 @@ async function runForecast(reveal = false) {
   try {
     state.result = await api("/api/forecast", { method: "POST", headers: { "Content-Type": "application/json" },
                                                body: JSON.stringify({ rows: state.rows }) });
+    if (Array.isArray(state.result.rows)) { state.rows = state.result.rows; renderRows(); }
     renderHero();
     renderForecastChart();
     setStatus(`Готово: прогноз от ${stampText(new Date(state.result.last.time))}.${reveal ? " Результат — вверху страницы." : ""}`);
