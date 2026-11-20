@@ -1,0 +1,13 @@
+numpy>=1.26,<3
+pandas>=2.2,<4
+matplotlib>=3.10,<4
+# Недели 4, 8 (подготовка моделей) и 10: обучение Transformer и LSTM
+tensorflow>=2.16,<3
+# Неделя 8: приложение Streamlit
+streamlit>=1.50,<2
+altair>=5,<7
+# Сайт Астаны (папка 11) и чтение Excel
+starlette>=0.40
+uvicorn>=0.30
+python-multipart>=0.0.9
+openpyxl>=3.1,<4

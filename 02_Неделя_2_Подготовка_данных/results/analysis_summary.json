@@ -1,0 +1,152 @@
+{
+  "source_sha256": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+  "station": "Aotizhongxin",
+  "rows": 35064,
+  "first": "2013-03-01 00:00:00",
+  "last": "2017-02-28 23:00:00",
+  "missing_pm25": 925,
+  "observed_pm25": 34139,
+  "pm25_stats": {
+    "mean": 82.77361082632765,
+    "median": 58.0,
+    "std": 82.1356935376368,
+    "min": 3.0,
+    "max": 898.0,
+    "p95": 248.0,
+    "p99": 377.0
+  },
+  "peak_time": "2016-02-08 02:00:00",
+  "largest_hourly_change": 468.0,
+  "largest_change_time": "2013-05-16 11:00:00",
+  "missing_summary": [
+    {
+      "feature": "PM2.5",
+      "missing_count": 925,
+      "missing_pct": 2.638,
+      "gap_count": 209,
+      "longest_gap_hours": 343
+    },
+    {
+      "feature": "PM10",
+      "missing_count": 718,
+      "missing_pct": 2.048,
+      "gap_count": 162,
+      "longest_gap_hours": 343
+    },
+    {
+      "feature": "SO2",
+      "missing_count": 935,
+      "missing_pct": 2.667,
+      "gap_count": 209,
+      "longest_gap_hours": 343
+    },
+    {
+      "feature": "NO2",
+      "missing_count": 1023,
+      "missing_pct": 2.918,
+      "gap_count": 328,
+      "longest_gap_hours": 343
+    },
+    {
+      "feature": "CO",
+      "missing_count": 1776,
+      "missing_pct": 5.065,
+      "gap_count": 378,
+      "longest_gap_hours": 343
+    },
+    {
+      "feature": "O3",
+      "missing_count": 1719,
+      "missing_pct": 4.902,
+      "gap_count": 632,
+      "longest_gap_hours": 343
+    },
+    {
+      "feature": "TEMP",
+      "missing_count": 20,
+      "missing_pct": 0.057,
+      "gap_count": 8,
+      "longest_gap_hours": 6
+    },
+    {
+      "feature": "PRES",
+      "missing_count": 20,
+      "missing_pct": 0.057,
+      "gap_count": 8,
+      "longest_gap_hours": 6
+    },
+    {
+      "feature": "DEWP",
+      "missing_count": 20,
+      "missing_pct": 0.057,
+      "gap_count": 8,
+      "longest_gap_hours": 6
+    },
+    {
+      "feature": "RAIN",
+      "missing_count": 20,
+      "missing_pct": 0.057,
+      "gap_count": 8,
+      "longest_gap_hours": 6
+    },
+    {
+      "feature": "WSPM",
+      "missing_count": 14,
+      "missing_pct": 0.04,
+      "gap_count": 5,
+      "longest_gap_hours": 5
+    },
+    {
+      "feature": "wd",
+      "missing_count": 81,
+      "missing_pct": 0.231,
+      "gap_count": 63,
+      "longest_gap_hours": 5
+    }
+  ],
+  "split_summary": [
+    {
+      "split": "train",
+      "first": "2013-03-01 00:00:00",
+      "last": "2015-12-31 23:00:00",
+      "hours": 24864,
+      "missing_targets": 732,
+      "windows_before_quality_filter": 24108,
+      "excluded_for_quality": 199,
+      "windows": 23909,
+      "first_target": "2013-03-02T00:00:00.000000000",
+      "last_target": "2015-12-31T23:00:00.000000000"
+    },
+    {
+      "split": "validation",
+      "first": "2016-01-01 00:00:00",
+      "last": "2016-08-31 23:00:00",
+      "hours": 5856,
+      "missing_targets": 141,
+      "windows_before_quality_filter": 5715,
+      "excluded_for_quality": 54,
+      "windows": 5661,
+      "first_target": "2016-01-01T00:00:00.000000000",
+      "last_target": "2016-08-31T23:00:00.000000000"
+    },
+    {
+      "split": "test",
+      "first": "2016-09-01 00:00:00",
+      "last": "2017-02-28 23:00:00",
+      "hours": 4344,
+      "missing_targets": 52,
+      "windows_before_quality_filter": 4292,
+      "excluded_for_quality": 34,
+      "windows": 4258,
+      "first_target": "2016-09-01T00:00:00.000000000",
+      "last_target": "2017-02-28T23:00:00.000000000"
+    }
+  ],
+  "feature_count": 29,
+  "checks": {
+    "hourly_grid_complete": true,
+    "duplicate_timestamps": 0,
+    "no_future_influence_verified": true,
+    "windows_finite_and_aligned": true
+  }
+}

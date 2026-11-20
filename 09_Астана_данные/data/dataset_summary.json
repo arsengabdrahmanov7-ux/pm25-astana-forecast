@@ -1,0 +1,150 @@
+{
+  "rows": 74064,
+  "period_utc": [
+    "2018-06-01 00:00:00",
+    "2026-11-11 23:00:00"
+  ],
+  "measured_pm25": {
+    "source": "AirNow, монитор посольства США в Астане (KAZ010001)",
+    "first": "2018-06-03 13:00:00",
+    "last": "2025-03-04 11:00:00",
+    "observed_hours": 51677,
+    "coverage_inside_period_pct": 87.3,
+    "mean": 21.66,
+    "median": 12.0,
+    "p95": 63.0,
+    "max": 959.0
+  },
+  "by_year": {
+    "2018": {
+      "hours": 5075,
+      "observed": 4905,
+      "mean": 30.74,
+      "median": 20.0,
+      "p95": 64.8,
+      "max": 959.0,
+      "coverage_pct": 96.7
+    },
+    "2019": {
+      "hours": 8760,
+      "observed": 8308,
+      "mean": 24.05,
+      "median": 13.0,
+      "p95": 73.0,
+      "max": 809.0,
+      "coverage_pct": 94.8
+    },
+    "2020": {
+      "hours": 8784,
+      "observed": 8217,
+      "mean": 19.5,
+      "median": 9.0,
+      "p95": 62.0,
+      "max": 788.0,
+      "coverage_pct": 93.5
+    },
+    "2021": {
+      "hours": 8760,
+      "observed": 8471,
+      "mean": 22.75,
+      "median": 11.0,
+      "p95": 72.0,
+      "max": 830.0,
+      "coverage_pct": 96.7
+    },
+    "2022": {
+      "hours": 8760,
+      "observed": 7738,
+      "mean": 22.25,
+      "median": 11.0,
+      "p95": 71.0,
+      "max": 773.0,
+      "coverage_pct": 88.3
+    },
+    "2023": {
+      "hours": 8760,
+      "observed": 4682,
+      "mean": 13.97,
+      "median": 10.0,
+      "p95": 35.0,
+      "max": 256.0,
+      "coverage_pct": 53.4
+    },
+    "2024": {
+      "hours": 8784,
+      "observed": 7858,
+      "mean": 19.04,
+      "median": 13.0,
+      "p95": 54.0,
+      "max": 332.0,
+      "coverage_pct": 89.5
+    },
+    "2025": {
+      "hours": 1500,
+      "observed": 1498,
+      "mean": 19.19,
+      "median": 12.0,
+      "p95": 59.0,
+      "max": 172.0,
+      "coverage_pct": 99.9
+    }
+  },
+  "longest_gaps": [
+    {
+      "start": "2022-12-21 12:00:00",
+      "hours": 1668
+    },
+    {
+      "start": "2023-03-01 04:00:00",
+      "hours": 1476
+    },
+    {
+      "start": "2024-08-31 05:00:00",
+      "hours": 553
+    },
+    {
+      "start": "2023-12-07 19:00:00",
+      "hours": 433
+    },
+    {
+      "start": "2023-06-05 05:00:00",
+      "hours": 389
+    },
+    {
+      "start": "2020-03-12 03:00:00",
+      "hours": 338
+    },
+    {
+      "start": "2022-08-19 01:00:00",
+      "hours": 196
+    },
+    {
+      "start": "2024-10-02 05:00:00",
+      "hours": 157
+    }
+  ],
+  "cams_vs_measured": {
+    "common_hours": 16947,
+    "correlation": 0.359,
+    "measured_mean": 17.25,
+    "cams_mean": 8.09,
+    "rmse": 21.74
+  },
+  "columns": [
+    "time_local",
+    "PM2.5",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RH",
+    "RAIN",
+    "WSPM",
+    "WDIR",
+    "CAMS_PM2.5",
+    "CAMS_PM10",
+    "CAMS_CO",
+    "CAMS_NO2",
+    "CAMS_SO2",
+    "CAMS_O3"
+  ]
+}

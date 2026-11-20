@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+# Окна недели 4 весят 230 МБ (GitHub не принимает файлы больше 100 МБ); их пересоздаёт скрипт недели 4
+04_Неделя_4_Transfromer/week 4_ 7/data/multi_station_windows/

@@ -1,0 +1,55 @@
+{
+  "median": {
+    "PM2.5": 13.0,
+    "TEMP": 5.2,
+    "PRES": 977.3,
+    "DEWP": -1.2,
+    "RAIN": 0.0,
+    "WSPM": 3.4
+  },
+  "mean": {
+    "PM2.5": 22.21321132270612,
+    "TEMP": 4.522832025541291,
+    "PRES": 977.4967219012075,
+    "DEWP": -2.3160509926478854,
+    "RAIN": 0.04421386334509972,
+    "WSPM": 3.756947635856735
+  },
+  "std": {
+    "PM2.5": 45.08491016570064,
+    "TEMP": 14.258292283732649,
+    "PRES": 9.551026523486446,
+    "DEWP": 10.873677420794246,
+    "RAIN": 0.22410162888936122,
+    "WSPM": 1.8644545341877805
+  },
+  "target_std": 45.63003970490697,
+  "feature_names": [
+    "PM2.5",
+    "PM2.5_missing",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "WSPM",
+    "wind_sin",
+    "wind_cos",
+    "hour_sin",
+    "hour_cos",
+    "year_sin",
+    "year_cos"
+  ],
+  "horizons_hours": [
+    1,
+    6,
+    24
+  ],
+  "lookback_hours": 24,
+  "train_end": "2023-07-01",
+  "validation_end": "2024-05-01",
+  "split_sizes": {
+    "train": 37044,
+    "validation": 6253,
+    "test": 6404
+  }
+}

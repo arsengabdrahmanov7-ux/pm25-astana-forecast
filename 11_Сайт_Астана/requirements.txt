@@ -1,0 +1,7 @@
+# Только то, что нужно сайту: TensorFlow не требуется, прогноз считается в NumPy
+numpy==2.5.3
+pandas==3.0.5
+starlette==1.10.0
+uvicorn==0.54.0
+python-multipart==0.0.33
+openpyxl==3.1.5

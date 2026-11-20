@@ -1,0 +1,94 @@
+{
+  "scaler": {
+    "median": {
+      "PM2.5": 13.0,
+      "TEMP": 5.2,
+      "PRES": 977.3,
+      "DEWP": -1.2,
+      "RAIN": 0.0,
+      "WSPM": 3.4
+    },
+    "mean": {
+      "PM2.5": 22.21321132270612,
+      "TEMP": 4.522832025541291,
+      "PRES": 977.4967219012075,
+      "DEWP": -2.3160509926478854,
+      "RAIN": 0.04421386334509972,
+      "WSPM": 3.756947635856735
+    },
+    "std": {
+      "PM2.5": 45.08491016570064,
+      "TEMP": 14.258292283732649,
+      "PRES": 9.551026523486446,
+      "DEWP": 10.873677420794246,
+      "RAIN": 0.22410162888936122,
+      "WSPM": 1.8644545341877805
+    },
+    "target_std": 45.63003970490697
+  },
+  "primary": "lstm",
+  "models": {
+    "lstm": {
+      "label": "LSTM",
+      "regime": "finetune",
+      "regime_label": "Пекин + дообучение на Астане",
+      "files": [
+        "lstm_seed17.npz",
+        "lstm_seed42.npz",
+        "lstm_seed73.npz"
+      ]
+    },
+    "transformer": {
+      "label": "Transformer",
+      "regime": "astana",
+      "regime_label": "только Астана",
+      "files": [
+        "transformer_seed17.npz",
+        "transformer_seed42.npz",
+        "transformer_seed73.npz"
+      ]
+    }
+  },
+  "cams_calibration": {
+    "slope": 1.2208,
+    "intercept": 8.757,
+    "fit_hours": 10370,
+    "correlation": 0.32
+  },
+  "training_ranges": {
+    "pm25": {
+      "min": 0.0,
+      "max": 959.0
+    },
+    "temp": {
+      "min": -35.9,
+      "max": 37.1
+    },
+    "pres": {
+      "min": 947.0,
+      "max": 1008.7
+    },
+    "dewp": {
+      "min": -37.8,
+      "max": 19.5
+    },
+    "rain": {
+      "min": 0.0,
+      "max": 7.9
+    },
+    "wspm": {
+      "min": 0.0,
+      "max": 13.34
+    }
+  },
+  "dataset": {
+    "measured_first": "2018-06-03 19:00:00",
+    "measured_last": "2025-03-04 16:00:00",
+    "measured_hours": 51677,
+    "split_sizes": {
+      "train": 37044,
+      "validation": 6253,
+      "test": 6404
+    }
+  }
+}

@@ -1,0 +1,4 @@
+﻿horizon_hours,block_hours,bootstrap_replicates,RMSE_difference_model_minus_baseline,CI95_low,CI95_high,interpretation
+1,24,2000,-0.2590936388571379,-0.3720876604256147,-0.1338721619244462,Transformer ниже baseline
+6,24,2000,-2.4748059971686303,-4.225683240648674,-0.48000397720249194,Transformer ниже baseline
+24,24,2000,-13.033942399427119,-23.00639124090169,-3.093406201179986,Transformer ниже baseline

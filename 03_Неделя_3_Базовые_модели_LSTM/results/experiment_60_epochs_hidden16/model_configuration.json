@@ -1,0 +1,25 @@
+{
+  "model": "Однослойная LSTM на NumPy, 24 шага истории, один выход",
+  "implementation": "NumPy, ручное распространение ошибки по времени и Adam",
+  "lookback_hours": 24,
+  "horizon_hours": 1,
+  "input_features": 29,
+  "hidden_size": 16,
+  "epochs_requested": 60,
+  "epochs_completed": 41,
+  "best_epoch": 33,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "early_stopping_patience": 8,
+  "seed": 42,
+  "target_mean": 85.17011851483508,
+  "target_std": 81.32628305494956,
+  "training_median_ug_m3": 62.0,
+  "target_period": "следующий час",
+  "split_sizes": {
+    "train": 23909,
+    "validation": 5661,
+    "test": 4258
+  },
+  "prediction_postprocessing": "прогноз ограничен снизу нулем, единицы мкг/м³"
+}

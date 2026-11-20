@@ -1,0 +1,170 @@
+{
+  "station": "Aotizhongxin",
+  "lookback_hours": 24,
+  "horizon_hours": 1,
+  "train_end_exclusive": "2016-01-01 00:00:00",
+  "validation_end_exclusive": "2016-09-01 00:00:00",
+  "forward_fill_limit_hours": 3,
+  "numeric_columns": [
+    "PM2.5",
+    "PM10",
+    "SO2",
+    "NO2",
+    "CO",
+    "O3",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "WSPM"
+  ],
+  "window_min_observed_pm25_hours": 18,
+  "window_min_observed_numeric_fraction": 0.75,
+  "feature_names": [
+    "PM2.5",
+    "PM10",
+    "SO2",
+    "NO2",
+    "CO",
+    "O3",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "WSPM",
+    "PM2.5_missing",
+    "PM10_missing",
+    "SO2_missing",
+    "NO2_missing",
+    "CO_missing",
+    "O3_missing",
+    "TEMP_missing",
+    "PRES_missing",
+    "DEWP_missing",
+    "RAIN_missing",
+    "WSPM_missing",
+    "wind_sin",
+    "wind_cos",
+    "wind_missing",
+    "hour_sin",
+    "hour_cos",
+    "year_sin",
+    "year_cos"
+  ],
+  "compass_order": [
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE",
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW"
+  ],
+  "training_medians": {
+    "PM2.5": 62.0,
+    "PM10": 94.0,
+    "SO2": 10.0,
+    "NO2": 58.0,
+    "CO": 900.0,
+    "O3": 39.0,
+    "TEMP": 15.5,
+    "PRES": 1010.4,
+    "DEWP": 5.3,
+    "RAIN": 0.0,
+    "WSPM": 1.4
+  },
+  "input_means": {
+    "PM2.5": 84.8472611003861,
+    "PM10": 115.49944095881597,
+    "SO2": 19.32502303732304,
+    "NO2": 62.65056044079794,
+    "CO": 1252.5342261904761,
+    "O3": 53.82588668758043,
+    "TEMP": 14.214384537598823,
+    "PRES": 1010.8389002842127,
+    "DEWP": 4.338513513513513,
+    "RAIN": 0.06669079794079795,
+    "WSPM": 1.6408904440154441
+  },
+  "input_stds": {
+    "PM2.5": 80.89904159235442,
+    "PM10": 95.62334385520646,
+    "SO2": 24.545307725791634,
+    "NO2": 36.45437111412467,
+    "CO": 1174.6681516259807,
+    "O3": 56.89341430194845,
+    "TEMP": 11.04785246979808,
+    "PRES": 10.114847922010952,
+    "DEWP": 13.176249607174412,
+    "RAIN": 0.9093477559938352,
+    "WSPM": 1.2015239392569441
+  },
+  "target_mean": 85.17011851483508,
+  "target_std": 81.32628305494956,
+  "numeric_fill_counts": {
+    "PM2.5": {
+      "observed": 34139,
+      "past_value": 338,
+      "training_median": 587
+    },
+    "PM10": {
+      "observed": 34346,
+      "past_value": 249,
+      "training_median": 469
+    },
+    "SO2": {
+      "observed": 34129,
+      "past_value": 321,
+      "training_median": 614
+    },
+    "NO2": {
+      "observed": 34041,
+      "past_value": 442,
+      "training_median": 581
+    },
+    "CO": {
+      "observed": 33288,
+      "past_value": 592,
+      "training_median": 1184
+    },
+    "O3": {
+      "observed": 33345,
+      "past_value": 848,
+      "training_median": 871
+    },
+    "TEMP": {
+      "observed": 35044,
+      "past_value": 14,
+      "training_median": 6
+    },
+    "PRES": {
+      "observed": 35044,
+      "past_value": 14,
+      "training_median": 6
+    },
+    "DEWP": {
+      "observed": 35044,
+      "past_value": 14,
+      "training_median": 6
+    },
+    "RAIN": {
+      "observed": 35044,
+      "past_value": 14,
+      "training_median": 6
+    },
+    "WSPM": {
+      "observed": 35050,
+      "past_value": 10,
+      "training_median": 4
+    }
+  }
+}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: aua-astana
+    runtime: python
+    plan: free
+    buildCommand: pip install -r "11_Сайт_Астана/requirements.txt"
+    startCommand: python "11_Сайт_Астана/server.py" --no-browser
+    healthCheckPath: /api/meta
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: PYTHONIOENCODING
+        value: utf-8
