@@ -276,7 +276,7 @@ function renderForecastChart() {
   $("#forecast-table").replaceChildren(el("div", { class: "table-scroll" }, table));
 }
 
-async function runForecast() {
+async function runForecast(reveal = false) {
   if (state.busy) return;
   if (!state.rows.length) { setStatus("Сначала загрузите или введите данные за 24 часа.", true); return; }
   state.busy = true;
@@ -287,7 +287,8 @@ async function runForecast() {
                                                body: JSON.stringify({ rows: state.rows }) });
     renderHero();
     renderForecastChart();
-    setStatus(`Готово: прогноз от ${stampText(new Date(state.result.last.time))}.`);
+    setStatus(`Готово: прогноз от ${stampText(new Date(state.result.last.time))}.${reveal ? " Результат — вверху страницы." : ""}`);
+    if (reveal) window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   } catch (error) {
     setStatus(error.message, true);
   } finally {
@@ -349,7 +350,7 @@ async function loadFile(file) {
     $("#file-name").textContent = `· загружен ${file.name}, строк: ${parsed.rows.length}`;
     renderRows();
     $("#rows-details").open = true;
-    await runForecast();
+    await runForecast(true);
   } catch (error) {
     setStatus(error.message, true);
   }
@@ -386,8 +387,8 @@ $("#modes").addEventListener("click", (event) => {
   for (const pane of document.querySelectorAll(".mode")) pane.hidden = pane.dataset.pane !== button.dataset.mode;
 });
 $("#refresh").addEventListener("click", loadLive);
-$("#run").addEventListener("click", runForecast);
-$("#manual-apply").addEventListener("click", () => { if (applyManual()) runForecast(); });
+$("#run").addEventListener("click", () => runForecast(true));
+$("#manual-apply").addEventListener("click", () => { if (applyManual()) runForecast(true); });
 $("#file").addEventListener("change", (event) => loadFile(event.target.files[0]));
 const drop = $("#drop");
 for (const name of ["dragenter", "dragover"]) drop.addEventListener(name, (event) => { event.preventDefault(); drop.classList.add("over"); });
