@@ -277,7 +277,7 @@ def main():
     by_h = {r["horizon_hours"]: r for r in table}
     gain = {a: {h: 100 * (1 - by_h[h][a]["RMSE"] / by_h[h]["baseline"]["RMSE"]) for h in horizons} for a in ARCHITECTURES}
     auto_primary = auto_table[auto_table.model == MODEL_LABELS[primary]].set_index("horizon_hours")
-    period = f"{times[0]:%d.%m.%Y} – {times[-1]:%d.%m.%Y}"
+    period = f"{times[0]:%d.%m.%Y} - {times[-1]:%d.%m.%Y}"
     notes = [
         f"Модели проверены на измерениях Астаны, которые они не видели: {period}, "
         + f"{len(times):,}".replace(",", " ") + " прогнозов.",
@@ -289,7 +289,7 @@ def main():
             f"{auto_primary.loc[h, 'RMSE_auto_input']:.1f} через {h} ч" for h in horizons) + " мкг/м³.",
         "Измерения монитора посольства США заканчиваются в начале марта 2025 года; более свежих открытых измерений в датасете нет.",
     ]
-    quality = {"subtitle": f"Ошибка на тестовом периоде Астаны ({period}). Меньше — лучше; жирным выделен лучший результат.",
+    quality = {"subtitle": f"Ошибка на тестовом периоде Астаны ({period}). Меньше - лучше; жирным выделен лучший результат.",
                "test_period": period, "test_windows": int(len(times)), "table": table, "sample": sample, "notes": notes,
                "auto_mode": json.loads(auto_table.to_json(orient="records")),
                "intervals": json.loads(intervals.to_json(orient="records"))}

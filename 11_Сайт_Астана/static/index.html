@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ауа — прогноз PM2.5 в Астане</title>
+<title>Ауа - прогноз PM2.5 в Астане</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%232a78d6' stroke-width='4'/%3E%3C/svg%3E">
 <script>
   // Тема выставляется до отрисовки, чтобы страница не мигала.
@@ -39,7 +39,7 @@
   <section class="hero" aria-live="polite">
     <div class="now">
       <p class="eyebrow"><span id="now-label">PM2.5 сейчас</span><span id="now-time" class="muted"></span></p>
-      <p class="figure"><span id="now-value">—</span><span class="unit">мкг/м³</span></p>
+      <p class="figure"><span id="now-value">-</span><span class="unit">мкг/м³</span></p>
       <div class="scale" aria-hidden="true">
         <span class="scale-part good"></span><span class="scale-part warning"></span><span class="scale-part serious"></span><span class="scale-part critical"></span>
         <span id="scale-pointer" class="scale-pointer"></span>
@@ -61,7 +61,7 @@
     <div class="panel-head">
       <div>
         <h2>Последние 24 часа и прогноз</h2>
-        <p class="muted">PM2.5, мкг/м³. Точки — прогноз на 1, 6 и 24 часа; вертикальные штрихи — разброс между тремя запусками модели.</p>
+        <p class="muted">PM2.5, мкг/м³. Точки - прогноз на 1, 6 и 24 часа; вертикальные штрихи - разброс между тремя запусками модели.</p>
       </div>
       <div class="legend" id="legend"></div>
     </div>
@@ -76,7 +76,7 @@
     <div class="panel-head">
       <div>
         <h2>Данные для прогноза</h2>
-        <p class="muted">Моделям нужны 24 часа подряд. Обязателен только PM2.5 — погода за эти часы подставится сама.</p>
+        <p class="muted">Моделям нужны 24 часа подряд. Обязателен только PM2.5 - погода за эти часы подставится сама.</p>
       </div>
       <div class="segmented" role="tablist" id="modes">
         <button role="tab" type="button" data-mode="auto" aria-selected="true">Астана сейчас</button>
@@ -94,7 +94,7 @@
       <label class="drop" id="drop">
         <input id="file" type="file" accept=".csv,.xlsx,.xls" hidden>
         <strong>Перетащите CSV или Excel сюда</strong>
-        <span class="muted">или нажмите, чтобы выбрать файл. Столбцы: время и PM2.5; по желанию — температура, давление, точка росы, осадки, ветер.</span>
+        <span class="muted">или нажмите, чтобы выбрать файл. Столбцы: время и PM2.5; по желанию - температура, давление, точка росы, осадки, ветер.</span>
       </label>
       <p class="muted"><a href="/api/template.csv">Скачать шаблон на 24 часа</a> <span id="file-name"></span></p>
     </div>
@@ -104,7 +104,7 @@
         <label class="field">Час последнего измерения
           <input id="manual-end" type="datetime-local" step="3600">
         </label>
-        <label class="field wide">24 значения PM2.5 от старого к новому, через пробел; неизвестный час — знак «-»
+        <label class="field wide">24 значения PM2.5 от старого к новому, через пробел; неизвестный час - знак «-»
           <textarea id="manual-values" rows="3" placeholder="12 14 15 18 22 25 30 28 26 24 22 20 19 21 25 31 40 52 61 58 55 50 47 45"></textarea>
         </label>
       </div>
@@ -112,7 +112,7 @@
     </div>
 
     <details class="table-view" id="rows-details">
-      <summary>Таблица данных — можно править любую ячейку</summary>
+      <summary>Таблица данных - можно править любую ячейку</summary>
       <div class="table-scroll"><table class="grid" id="rows-table"></table></div>
     </details>
 
@@ -145,7 +145,7 @@
 
 <footer class="foot">
   <p>Учебный проект: «Прогнозирование загрязнения воздуха с использованием LSTM и Transformer». Прогноз не является официальным.</p>
-  <p class="muted">Данные: AirNow (монитор PM2.5 в Астане, 2018–2025), Open-Meteo (погода ERA5, модель CAMS), UCI Beijing Multi-Site Air Quality.</p>
+  <p class="muted">Данные: AirNow (монитор PM2.5 в Астане, 2018-2025), Open-Meteo (погода ERA5, модель CAMS), UCI Beijing Multi-Site Air Quality.</p>
 </footer>
 
 <script src="/static/app.js"></script>

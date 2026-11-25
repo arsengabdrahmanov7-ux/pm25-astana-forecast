@@ -48,7 +48,7 @@ const MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "и�
 const hourText = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const dayText = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const stampText = (d) => `${dayText(d)}, ${hourText(d)}`;
-const number = (value, digits = 0) => value == null || Number.isNaN(value) ? "—" : value.toFixed(digits).replace(".", ",");
+const number = (value, digits = 0) => value == null || Number.isNaN(value) ? "-" : value.toFixed(digits).replace(".", ",");
 
 async function api(path, options) {
   const response = await fetch(path, options);
@@ -168,7 +168,7 @@ function drawChart(svgNode, tooltip, series, options = {}) {
     for (const s of series) {
       const p = s.points.find((q) => q.t === t && q.v != null && !q.bridge);
       if (!p) continue;
-      const spread = p.lo != null && p.hi - p.lo > 0.05 ? ` (${number(p.lo)}–${number(p.hi)})` : "";
+      const spread = p.lo != null && p.hi - p.lo > 0.05 ? ` (${number(p.lo)}-${number(p.hi)})` : "";
       tooltip.append(el("div", { class: "tooltip-row" }, [
         el("span", { class: `key ${s.key}` }), el("span", { text: SERIES[s.key].label }),
         el("b", { text: number(p.v, 1) + spread })]));
@@ -211,8 +211,8 @@ function renderHero() {
   const order = LEVELS.map((l) => l.key);
   const shift = order.indexOf(levelOf(six.value).key) - order.indexOf(level.key);
   const when = hourText(new Date(six.time));
-  const trend = shift > 0 ? ` К ${when} воздух станет хуже — проветрите сейчас.`
-    : shift < 0 ? ` К ${when} станет чище — проветривание лучше отложить.` : "";
+  const trend = shift > 0 ? ` К ${when} воздух станет хуже - проветрите сейчас.`
+    : shift < 0 ? ` К ${when} станет чище - проветривание лучше отложить.` : "";
   $("#advice").textContent = level.advice + trend;
   $("#source-note").textContent = state.sourceNote;
 
@@ -230,7 +230,7 @@ function renderHero() {
       el("div", { class: "card-when", text: stampText(new Date(horizon.time)) }),
       el("div", { class: "card-value", text: number(horizon.value) }),
       el("div", { class: "card-level" }, [el("span", { class: `dot ${lvl.key}` }), el("span", { text: lvl.name })]),
-      el("div", { class: "card-delta", text: `${delta >= 0 ? "+" : "−"}${number(Math.abs(delta))} к текущему · разброс ${number(horizon.min)}–${number(horizon.max)}` }),
+      el("div", { class: "card-delta", text: `${delta >= 0 ? "+" : "-"}${number(Math.abs(delta))} к текущему, разброс ${number(horizon.min)}-${number(horizon.max)}` }),
       models,
     ]));
   });
@@ -270,7 +270,7 @@ function renderForecastChart() {
     table.append(el("tr", {}, [
       el("td", { text: `+${horizon.hours} ч · ${stampText(new Date(horizon.time))}` }),
       ...names.map((k) => el("td", { text: number(result.models[k].horizons[i].value, 1) })),
-      ...names.map((k) => el("td", { text: `${number(result.models[k].horizons[i].min, 1)}–${number(result.models[k].horizons[i].max, 1)}` })),
+      ...names.map((k) => el("td", { text: `${number(result.models[k].horizons[i].min, 1)}-${number(result.models[k].horizons[i].max, 1)}` })),
       el("td", { text: number(result.last.pm25, 1) })]));
   });
   $("#forecast-table").replaceChildren(el("div", { class: "table-scroll" }, table));
@@ -288,7 +288,7 @@ async function runForecast(reveal = false) {
     if (Array.isArray(state.result.rows)) { state.rows = state.result.rows; renderRows(); }
     renderHero();
     renderForecastChart();
-    setStatus(`Готово: прогноз от ${stampText(new Date(state.result.last.time))}.${reveal ? " Результат — вверху страницы." : ""}`);
+    setStatus(`Готово: прогноз от ${stampText(new Date(state.result.last.time))}.${reveal ? " Результат - вверху страницы." : ""}`);
     if (reveal) window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   } catch (error) {
     setStatus(error.message, true);
@@ -305,7 +305,7 @@ function renderRows() {
   state.rows.forEach((row, index) => {
     const tr = el("tr", {}, el("td", { text: stampText(new Date(row.time)) }));
     for (const [field, label] of FIELDS.slice(1)) {
-      const input = el("input", { type: "text", inputmode: "decimal", value: row[field] ?? "", placeholder: "—",
+      const input = el("input", { type: "text", inputmode: "decimal", value: row[field] ?? "", placeholder: "-",
                                   "aria-label": `${label}, ${stampText(new Date(row.time))}` });
       input.addEventListener("change", () => {
         const text = input.value.trim().replace(",", ".");
@@ -377,7 +377,7 @@ function applyManual() {
   state.sourceNote = "Источник: значения PM2.5, введённые вручную.";
   renderRows();
   $("#rows-details").open = true;
-  setStatus(values.length === 24 ? "Таблица заполнена." : `Введено ${values.length} значений — ${values.length > 24 ? "взяты последние 24" : "ранние часы оставлены пустыми"}.`);
+  setStatus(values.length === 24 ? "Таблица заполнена." : `Введено ${values.length} значений - ${values.length > 24 ? "взяты последние 24" : "ранние часы оставлены пустыми"}.`);
   return true;
 }
 
@@ -428,7 +428,7 @@ function renderTrust() {
   const times = sample.time.map((t) => new Date(t).getTime());
   const series = ["actual", "lstm", "transformer"].map((key) => ({
     key, area: key === "actual", points: times.map((t, i) => ({ t, v: sample[key][i] })) }));
-  $("#trust-chart-title").textContent = `Прогноз на ${state.trustHorizon} ч против факта, пример из тестового периода (${dayText(new Date(times[0]))} – ${dayText(new Date(times[times.length - 1]))} ${new Date(times[0]).getFullYear()})`;
+  $("#trust-chart-title").textContent = `Прогноз на ${state.trustHorizon} ч против факта, пример из тестового периода (${dayText(new Date(times[0]))} - ${dayText(new Date(times[times.length - 1]))} ${new Date(times[0]).getFullYear()})`;
   drawChart($("#trust-chart"), $("#trust-tooltip"), series, { rightPad: 12 });
 }
 
