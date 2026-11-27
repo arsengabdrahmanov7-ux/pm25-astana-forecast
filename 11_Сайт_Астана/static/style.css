@@ -126,6 +126,8 @@ body[data-level="serious"] .scale-part.serious, body[data-level="critical"] .sca
 .card-delta { font-size: 13px; color: var(--ink-2); }
 .card-models { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
 .card-models div { display: flex; align-items: center; gap: 8px; }
+.card-models-title { margin: 0 0 2px; font-size: 12px; color: var(--ink-3, var(--ink-2)); }
+.trust-legend { margin-top: 12px; }
 .card-models b { margin-left: auto; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .key { width: 14px; height: 0; border-top: 2px solid; border-radius: 2px; flex: none; }
 .key.lstm { border-color: var(--series-lstm); } .key.transformer { border-color: var(--series-transformer); }

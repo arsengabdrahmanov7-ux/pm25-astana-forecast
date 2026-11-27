@@ -221,6 +221,7 @@ function renderHero() {
   primary.horizons.forEach((horizon, index) => {
     const lvl = levelOf(horizon.value), delta = horizon.value - now;
     const models = el("div", { class: "card-models" });
+    models.append(el("p", { class: "card-models-title", text: "Прогноз моделей" }));
     for (const [key, model] of Object.entries(result.models)) {
       models.append(el("div", {}, [el("span", { class: `key ${key}` }), el("span", { text: model.label }),
                                   el("b", { text: number(model.horizons[index].value) })]));
