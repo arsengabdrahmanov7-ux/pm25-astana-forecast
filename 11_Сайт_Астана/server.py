@@ -40,6 +40,7 @@ async def index(request):
 async def meta(request):
     manifest = ENGINE.manifest
     return JSONResponse({"primary": manifest["primary"], "quality": ENGINE.quality,
+                         "cams_calibration": manifest.get("cams_calibration") or {"slope": 1.0, "intercept": 0.0},
                          "dataset": manifest.get("dataset", {}), "models": {
                              name: {k: v for k, v in info.items() if k != "files"}
                              for name, info in manifest["models"].items()}})

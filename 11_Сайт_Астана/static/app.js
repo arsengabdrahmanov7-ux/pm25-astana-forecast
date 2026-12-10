@@ -277,6 +277,78 @@ function renderForecastChart() {
   $("#forecast-table").replaceChildren(el("div", { class: "table-scroll" }, table));
 }
 
+// ---------------------------------------------------------------- Open-Meteo из браузера
+// Данные запрашивает браузер посетителя: у каждого свой лимит Open-Meteo, общий адрес сервера не упирается в ограничение.
+const OM = { lat: 51.128, lon: 71.428, tz: "Asia/Almaty" };
+const WEATHER_API = { temp: "temperature_2m", pres: "surface_pressure", dewp: "dew_point_2m",
+                      rain: "precipitation", wspm: "wind_speed_10m", wdir: "wind_direction_10m" };
+const LIVE_NOTE = "PM2.5 - оценка атмосферной модели CAMS (Open-Meteo), приведённая к шкале измерений монитора в Астане; это не показания датчика. Погода - Open-Meteo.";
+
+async function omGet(base, params) {
+  const response = await fetch(`${base}?${new URLSearchParams(params)}`);
+  if (!response.ok) throw new Error(`Open-Meteo ответил ${response.status}`);
+  return response.json();
+}
+
+function almatyNowHour() {
+  const text = new Date().toLocaleString("sv-SE", { timeZone: OM.tz });
+  return `${text.slice(0, 10)}T${text.slice(11, 13)}:00`;
+}
+
+async function omWeather(extra) {
+  let base = "https://api.open-meteo.com/v1/forecast";
+  if (extra.end_date && Date.now() - new Date(`${extra.end_date}T00:00`).getTime() > 80 * 864e5) {
+    base = "https://archive-api.open-meteo.com/v1/archive";
+  }
+  const hourly = (await omGet(base, { latitude: OM.lat, longitude: OM.lon, hourly: Object.values(WEATHER_API).join(","),
+                                      timezone: OM.tz, wind_speed_unit: "ms", ...extra })).hourly;
+  const byTime = new Map();
+  hourly.time.forEach((time, i) => {
+    const row = {};
+    for (const [field, name] of Object.entries(WEATHER_API)) row[field] = hourly[name][i];
+    byTime.set(time, row);
+  });
+  return byTime;
+}
+
+async function clientLive() {
+  const [weather, air] = await Promise.all([
+    omWeather({ past_days: 2, forecast_days: 1 }),
+    omGet("https://air-quality-api.open-meteo.com/v1/air-quality",
+          { latitude: OM.lat, longitude: OM.lon, hourly: "pm2_5", past_days: 2, forecast_days: 1, timezone: OM.tz }),
+  ]);
+  const calibration = (state.meta && state.meta.cams_calibration) || { slope: 1, intercept: 0 };
+  const cams = new Map(air.hourly.time.map((time, i) => [time, air.hourly.pm2_5[i]]));
+  const now = almatyNowHour();
+  const times = [...weather.keys()].filter((time) => time <= now).sort().slice(-24);
+  if (times.length < 24) throw new Error("Open-Meteo вернул неполные данные");
+  const rows = times.map((time) => {
+    const value = cams.get(time);
+    const pm25 = value == null ? null : Math.round(Math.max(0, value * calibration.slope + calibration.intercept) * 10) / 10;
+    return { time, pm25, ...weather.get(time) };
+  });
+  return { rows, note: LIVE_NOTE };
+}
+
+async function fillWeatherInBrowser() {
+  const weatherFields = Object.keys(WEATHER_API);
+  const empty = (v) => v === null || v === undefined || v === "";
+  if (!state.rows.length || !state.rows.every((row) => weatherFields.every((f) => empty(row[f])))) return false;
+  try {
+    const first = String(state.rows[0].time).slice(0, 10);
+    const last = String(state.rows[state.rows.length - 1].time).slice(0, 10);
+    const weather = await omWeather({ start_date: first, end_date: last });
+    let filled = 0;
+    for (const row of state.rows) {
+      const key = String(row.time).slice(0, 13) + ":00";
+      if (weather.has(key)) { Object.assign(row, weather.get(key)); filled += 1; }
+    }
+    return filled > 0;
+  } catch (error) {
+    return false; // сервер попробует сам или возьмёт типичные значения
+  }
+}
+
 async function runForecast(reveal = false) {
   if (state.busy) return;
   if (!state.rows.length) { setStatus("Сначала загрузите или введите данные за 24 часа.", true); return; }
@@ -284,8 +356,12 @@ async function runForecast(reveal = false) {
   $("#run").disabled = true;
   setStatus("Считаю прогноз…");
   try {
+    const weatherFilled = await fillWeatherInBrowser();
     state.result = await api("/api/forecast", { method: "POST", headers: { "Content-Type": "application/json" },
                                                body: JSON.stringify({ rows: state.rows }) });
+    if (weatherFilled) {
+      state.result.warnings = ["Погода за эти часы подставлена автоматически (Open-Meteo, Астана).", ...(state.result.warnings || [])];
+    }
     if (Array.isArray(state.result.rows)) { state.rows = state.result.rows; renderRows(); }
     renderHero();
     renderForecastChart();
@@ -324,7 +400,12 @@ async function loadLive() {
   setStatus("Загружаю свежие данные по Астане…");
   $("#refresh").disabled = true;
   try {
-    const live = await api("/api/live");
+    let live;
+    try {
+      live = await clientLive();
+    } catch (error) {
+      live = await api("/api/live"); // запасной путь через сервер
+    }
     state.rows = live.rows;
     state.source = "auto";
     state.sourceNote = live.note;
