@@ -48,9 +48,11 @@ async def meta(request):
 async def live(request):
     try:
         return JSONResponse(await run_in_threadpool(ENGINE.live))
-    except Exception:  # noqa: BLE001 - нет сети или сервис недоступен
-        return error("Не удалось получить свежие данные по Астане. Проверьте подключение к интернету "
-                     "или загрузите свои данные.", 502)
+    except Exception as exc:  # noqa: BLE001 - нет сети или сервис недоступен
+        print(f"/api/live: {exc!r}", file=sys.stderr, flush=True)
+        return JSONResponse({"error": "Не удалось получить свежие данные по Астане. Проверьте подключение к интернету "
+                                      "или загрузите свои данные.", "detail": type(exc).__name__ + ": " + str(exc)[:200]},
+                            status_code=502)
 
 
 async def forecast(request):

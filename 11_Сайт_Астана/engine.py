@@ -8,6 +8,7 @@ from __future__ import annotations
 import io
 import json
 import sys
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -125,6 +126,21 @@ class Engine:
     # ------------------------------------------------- свежие данные Астаны
 
     def live(self) -> dict:
+        """Последние 24 часа; результат хранится 15 минут, чтобы не запрашивать Open-Meteo на каждое открытие."""
+        now = time.time()
+        cached = getattr(self, "_live_cache", None)
+        if cached and now - cached[0] < 900:
+            return cached[1]
+        try:
+            result = self._live_fetch()
+        except Exception:
+            if cached:  # сервис временно недоступен: показываем последние полученные данные
+                return cached[1]
+            raise
+        self._live_cache = (now, result)
+        return result
+
+    def _live_fetch(self) -> dict:
         """Последние 24 часа: погода и оценка PM2.5 по модели CAMS, приведённая к шкале измерений."""
         weather = fetch_weather(None, None, past_days=2)
         url = "https://air-quality-api.open-meteo.com/v1/air-quality?" + urllib.parse.urlencode({
@@ -250,9 +266,18 @@ def parse_times(column: pd.Series) -> pd.Series:
     return result
 
 
-def _get_json(url: str) -> dict:
-    with urllib.request.urlopen(url, timeout=20) as response:
-        return json.load(response)
+def _get_json(url: str, attempts: int = 3) -> dict:
+    """Запрос к Open-Meteo с понятной подписью клиента и повтором при сбое сети."""
+    request = urllib.request.Request(url, headers={"User-Agent": "aua-astana/1.0 (coursework PM2.5 forecast)"})
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return json.load(response)
+        except Exception as exc:  # noqa: BLE001 - повторяем и сообщаем причину в журнал
+            print(f"Open-Meteo: попытка {attempt + 1} не удалась: {exc!r}", file=sys.stderr, flush=True)
+            if attempt + 1 == attempts:
+                raise
+            time.sleep(1.5 * (attempt + 1))
 
 
 def fetch_weather(start, end, past_days: int | None = None) -> pd.DataFrame:
